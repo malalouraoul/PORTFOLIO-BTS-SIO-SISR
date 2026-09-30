@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Raoul Aymar Malalou Zeineddine</title>
+  <style>
+    :root {
+      --primary: #1e88e5;
+      --primary-dark: #1565c0;
+      --bg: #0f172a;
+      --card-bg: #0b1220;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+      --radius: 16px;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b, #020617 55%);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 100px 16px 40px;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(15,23,42,0.95), rgba(15,23,42,0.8));
+      border-bottom: 1px solid rgba(148,163,184,0.35);
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      color: var(--muted);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .brand-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid rgba(148,163,184,0.7);
+      background: radial-gradient(circle at 30% 0, #38bdf8, #0f172a);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.2s ease-out;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), transparent 55%);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(34,197,94,0.7);
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw, 2.8rem);
+      margin: 0 0 8px;
+    }
+    .hero-highlight {
+      background: linear-gradient(120deg, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 12px 30px rgba(37,99,235,0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(37,99,235,0.7);
+    }
+    .btn-ghost {
+      border-color: rgba(148,163,184,0.7);
+      color: var(--muted);
+      background: rgba(15,23,42,0.8);
+    }
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      background: rgba(15,23,42,1);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, #1e293b, #020617);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148,163,184,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px;
+      background: radial-gradient(circle at 0 0, rgba(59,130,246,0.22), transparent 60%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .tag {
+      display: inline-flex;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(148,163,184,0.5);
+      margin: 2px;
+      color: var(--muted);
+    }
+    .hero-metrics {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .metric-label { color: #cbd5f5; font-size: 0.78rem; }
+
+    .section {
+      margin-top: 48px;
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.7);
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-pill {
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      padding: 3px 8px;
+    }
+    .section-body { font-size: 0.93rem; color: var(--muted); line-height: 1.7; }
+
+    .timeline {
+      border-left: 2px solid rgba(148,163,184,0.7);
+      margin-top: 12px;
+      padding-left: 18px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -10px;
+      top: 3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px rgba(56,189,248,0.9);
+    }
+    .timeline-date {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+    .timeline-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.08), rgba(15,23,42,0.98));
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.45);
+      padding: 14px 14px 16px;
+      box-shadow: 0 12px 25px rgba(15,23,42,0.8);
+      font-size: 0.9rem;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 0.96rem;
+      color: #e5e7eb;
+    }
+    .card p { margin: 0; color: var(--muted); }
+    .chip-row { margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px; }
+    .chip {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+    @media (max-width: 800px) {
+      .project-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: radial-gradient(circle at top, rgba(59,130,246,0.25), #020617);
+      padding: 14px 14px 40px;
+      box-shadow: 0 14px 35px rgba(15,23,42,0.95);
+      transition: transform 0.15s ease-out, box-shadow 0.15s;
+    }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 50px rgba(15,23,42,1);
+    }
+    .project-title {
+      font-size: 0.98rem;
+      margin: 0 0 4px;
+      color: #e5e7eb;
+    }
+    .project-footer {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .theme-title { font-weight: 600; color: #e5e7eb; margin-top: 4px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 800px) {
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .field label { color: #cbd5f5; }
+    .field input, .field textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.9);
+      padding: 8px 10px;
+      color: #e5e7eb;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+
+    footer {
+      text-align: center;
+      padding: 18px 12px 22px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(148,163,184,0.4);
+      margin-top: 30px;
+      background: rgba(15,23,42,0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <div class="brand-avatar"></div>
+          <span>Raoul · BTS SIO SISR</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#apropos">À propos</a>
+          <a href="#parcours">Parcours</a>
+          <a href="#competences">Compétences</a>
+          <a href="#projets">Projets</a>
+          <a href="#veille">Veille</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Étudiant en informatique · Option SISR
+          </div>
+          <h1 class="hero-title">
+            Raoul Aymar Malalou<br />
+            <span class="hero-highlight">Futur technicien systèmes & réseaux</span>
+          </h1>
+          <p class="hero-sub">
+            Étudiant en BTS SIO (Services Informatiques aux Organisations) – spécialité
+            SISR. Je me forme à l’administration des systèmes, aux réseaux Cisco,
+            à la gestion de parc et au support aux utilisateurs, avec comme objectif
+            d’évoluer vers l’administration réseau et la certification CCNA.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              Me contacter
+            </a>
+            <a class="btn btn-ghost" href="#cv">
+              Voir mon CV
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-inner">
+            <p style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:#9ca3af; margin:0 0 6px;">Profil rapide</p>
+            <p style="margin:0 0 10px; font-size:0.9rem;">
+              Spécialité <b>SISR</b> · Systèmes & Réseaux<br />
+              Autonome, curieux, motivé pour apprendre et progresser dans l’infrastructure.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Cisco CLI</span>
+              <span class="chip">Windows Server</span>
+              <span class="chip">Linux (Debian/Ubuntu)</span>
+              <span class="chip">GLPI · OCS Inventory</span>
+              <span class="chip">Active Directory</span>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <div class="metric-label">Formation</div>
+                <div>BTS SIO 1<sup>re</sup> année</div>
+              </div>
+              <div>
+                <div class="metric-label">Spécialité</div>
+                <div>SISR</div>
+              </div>
+              <div>
+                <div class="metric-label">Objectif</div>
+                <div>Stage fin d’année</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- À propos -->
+      <section class="section" id="apropos">
+        <div class="section-header">
+          <div class="section-title">À propos de moi</div>
+        <!-- commentaire  <div class="section-pill">Présentation personnelle</div>  --> 
+        </div>
+        <div class="section-body">
+          Je m’appelle <b>Raoul Aymar Malalou Zeineddine</b> et je suis actuellement étudiant en
+          <b>BTS SIO</b>, option <b>SISR</b>. Avant d’intégrer cette formation, mon parcours était plutôt
+          orienté en licence Electronique, Energie Electrique, Automatique , ce qui m’a permis de développer 
+          une curiosité naturelle et une certaine rigueur de travail.<br /><br />
+          Attiré par le domaine de l’informatique et des nouvelles technologies, j’ai choisi de me
+          réorienter vers les systèmes et réseaux. Je souhaite aujourd’hui mettre mes compétences au
+          service d’une équipe, progresser sur le terrain et construire un projet professionnel solide
+          dans l’infrastructure informatique.
+        </div>
+      </section>
+
+      <!-- Parcours -->
+      <section class="section" id="parcours">
+        <div class="section-header">
+          <div class="section-title">Parcours & formation</div>
+          <!-- <div class="section-pill">Du bac au BTS SIO</div>  -->
+        </div>
+        <div class="section-body">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2021 – Baccalauréat</div>
+              <div class="timeline-text">
+                Obtention du baccalauréat, parcours initial orienté vers les math et l'informatique .
+                
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+             <!--  <div class="timeline-date">2022 – 2023 certification en langue turque </div> -->
+              <div class="timeline-text">
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2024</div>
+              <div class="timeline-text">
+                Inscription en L1 EEA à l'université de Toulouse .
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">2025 – 2026</div>
+              <div class="timeline-text">
+                Première année de BTS SIO option SISR (en cours) : montée en compétences sur les environnements
+                Windows et Linux, le matériel réseau Cisco, la gestion d’incidents et la mise en place de services
+                réseau.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formation & compétences -->
+      <section class="section" id="competences">
+        <div class="section-header">
+          <div class="section-title">Formation BTS SIO SISR & compétences</div>
+          <div class="section-pill">1<sup>re</sup> année · Option SISR</div>
+        </div>
+        <div class="section-body">
+          <p>
+            Le <b>BTS SIO (Services Informatiques aux Organisations)</b> forme des techniciens capables
+            de mettre en place, administrer, sécuriser et maintenir des solutions informatiques.
+            L’option <b>SISR (Solutions d’Infrastructure, Systèmes et Réseaux)</b> est spécialisée dans
+            l’administration des réseaux, des serveurs et des services d’infrastructure.
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Systèmes & réseaux</h3>
+              <p>
+                Installation et configuration de postes et de serveurs sous Windows et Linux, gestion
+                des utilisateurs et des ressources, mise en place de services réseau.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Windows 11 / Windows Server</span>
+                <span class="chip">Debian / Ubuntu</span>
+                <span class="chip">DHCP / DNS</span>
+                <span class="chip">Active Directory & GPO</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Réseaux & Cisco</h3>
+              <p>
+                Configuration de switchs et routeurs Cisco en CLI, création de VLAN, trunk, routage
+                inter-VLAN (router-on-a-stick), notions de sécurité réseau.
+              </p>
+              <div class="chip-row">
+                <span class="chip">VLAN & Trunk</span>
+                <span class="chip">Router-on-a-stick</span>
+                <span class="chip">Routage statique</span>
+                <span class="chip">Préparation CCNA</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Gestion de parc & support</h3>
+              <p>
+                Utilisation d’outils de gestion de parc et de helpdesk pour suivre les incidents, les
+                demandes des utilisateurs et le matériel.
+              </p>
+              <div class="chip-row">
+                <span class="chip">GLPI</span>
+                <span class="chip">OCS Inventory</span>
+                <span class="chip">Gestion d’incidents</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Métiers visés</h3>
+              <p>
+                Je souhaite m’orienter vers des métiers liés à l’infrastructure et à l’assistance :
+              </p>
+              <ul style="margin:6px 0 0 16px; padding:0;">
+                <li>Technicien systèmes et réseaux</li>
+                <li>Technicien support informatique / helpdesk</li>
+                <li>Administrateur réseau junior</li>
+                <li>Gestionnaire de parc informatique</li>
+              </ul>
+              <p style="margin-top:6px; font-size:0.8rem;">
+               
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projets -->
+      <section class="section" id="projets">
+        <div class="section-header">
+          <div class="section-title">Projets & réalisations</div>
+          <div class="section-pill">Vignettes</div>
+        </div>
+        <div class="section-body">
+          <p>
+            Voici quelques réalisations en cours ou à venir durant la première année de BTS SIO.
+          </p>
+          <div class="project-grid" >
+            <article class="project-card" >
+              <h3 class="project-title">Atelier 2 – Projet SISR</h3>
+              <p style="font-size:0.86rem; color:var(--muted);">
+               A METTRE A JOUR!!!!
+                  
+              </p>
+            <a class="btn btn-primary" href="">
+             voir le projet (PDF) NON FONCTIONELLE POINTANT LES ELEMENTS EN FONCTION DES 
+            </a>
+              <div class="project-footer">
+            
+                <span>Réalisation en cours</span>
+                <span>► Voir plus tard</span>  
+              </div>
+            </article>
+
+            <article class="project-card">
+              <h3 class="project-title">Stage de 1<sup>re</sup> année</h3>
+              <p style="font-size:0.86rem; color:var(--muted);">
+               A REFAIRE 
+              </p>
+              <div class="project-footer">
+                <span>À venir</span>
+                <span>► En cours</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CV -->
+      <section class="section" id="cv">
+        <div class="section-header">
+          <div class="section-title">Curriculum Vitae</div>
+          <div class="section-pill">Version PDF téléchargeable</div>
+        </div>
+        <div class="section-body">
+          <p>
+            Mon CV détaillé est disponible au format PDF. Il présente mon parcours, mes compétences
+            techniques (réseaux, systèmes, outils de gestion de parc), mes atouts personnels ainsi que
+            mes objectifs professionnels.
+          </p>
+          <p style="margin-top:10px;">
+            <a class="btn btn-primary" href="CV_Raoul_Malalou***.pdf">
+              Télécharger mon CV (PDF)
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Veille -->
+      <section class="section" id="veille">
+        <div class="section-header">
+          <div class="section-title">Veille informationnelle</div>
+          <div class="section-pill">Cybersécurité & réseaux</div>
+        </div>
+        <div class="section-body">
+          <p>
+            Pour rester informé des évolutions rapides du secteur informatique, j’ai mis en place
+            une veille informationnelle structurée. Elle s’appuie sur plusieurs dispositifs :
+          </p>
+          <ul style="margin:8px 0 10px 18px;">
+            <li>Google Alerts (mots-clés : cybersécurité, ransomware, Cisco, CCNA, réseau).</li>
+            <li>Flux RSS via Feedly (sites : Le Monde Informatique, ZDNet, blogs spécialisés).</li>
+            <li>Chaînes YouTube orientées réseau et systèmes (ex : NetworkChuck, Cisco).</li>
+          </ul>
+          <div class="grid-2">
+            <div class="card">
+              <div class="theme-title">Thème 1 : Cybersécurité</div>
+              <p>
+                La cybersécurité est un enjeu majeur pour toutes les organisations. Je surveille
+                l’actualité liée aux attaques (ransomwares, phishing), aux vulnérabilités et aux
+                bonnes pratiques à appliquer sur les systèmes et réseaux. Ce thème est important car
+                un technicien systèmes et réseaux doit être capable de sécuriser les infrastructures
+                qu’il administre.
+              </p>
+            </div>
+            <div class="card">
+              <div class="theme-title">Thème 2 : Réseaux & Cisco / CCNA</div>
+              <p>
+                Je m’intéresse également aux technologies réseau et particulièrement à l’écosystème
+                Cisco, en lien avec la préparation de la certification CCNA. Je suis les évolutions
+                des protocoles, les bonnes pratiques de configuration, les nouveautés matérielles et
+                les retours d’expérience d’autres professionnels.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="section-header">
+          <div class="section-title">Contact</div>
+          <div class="section-pill">Coordonnées</div>
+        </div>
+        <div class="section-body">
+          <div class="contact-grid">
+            <div>
+              <!-- FORMULAIRE QUI ENVOIE UN MAIL -->
+              <form action="send_mail.php" method="POST">
+               <div class="card">
+                <h3>Coordonnées</h3>
+                <p>
+                  <b>Nom :</b> Raoul Aymar Malalou Zeineddine<br />
+                  <b>Formation :</b> BTS SIO – Option SISR<br />
+                  <b>E-mail :</b> malalouraoul@gmail.com<br />
+                </p>
+                <p style="margin-top:8px; font-size:0.8rem; color:var(--muted);">
+                  N’hésitez pas à me contacter via le formulaire ci-contre pour toute demande
+                  de renseignement, de stage ou d’entretien.
+                </p>
+              </div>
+              </form>
+            </div>
+            <div>
+             
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Portfolio BTS SIO SISR – Raoul Aymar Malalou Zeineddine — 2025
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
