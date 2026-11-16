@@ -1,745 +1,805 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio - Raoul Aymar Malalou Zeineddine</title>
-  <style>
-    :root {
-      --primary: #1e88e5;
-      --primary-dark: #1565c0;
-      --bg: #0f172a;
-      --card-bg: #0b1220;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #22c55e;
-      --radius: 16px;
-      --shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #1e293b, #020617 55%);
-      color: var(--text);
-      scroll-behavior: smooth;
-    }
-    a { color: inherit; text-decoration: none; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio - Raoul Aymar Malalou Zeineddine · BTS SIO SISR</title>
+<meta name="description" content="Portfolio BTS SIO SISR : projets reliés aux compétences du référentiel (B1, B2, B3)." />
+<style>
+:root{
+  --bg:#050b18; --panel:rgba(15,23,42,.72); --line:rgba(148,163,184,.28);
+  --text:#e5e7eb; --muted:#9ca3af; --blue:#38bdf8; --green:#22c55e; --violet:#a78bfa; --amber:#fbbf24; --red:#f87171;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% -5%,rgba(56,189,248,.18),transparent 60%),radial-gradient(800px 500px at 95% 15%,rgba(34,197,94,.12),transparent 60%),radial-gradient(700px 600px at 50% 110%,rgba(167,139,250,.14),transparent 60%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:96px 18px 40px}
 
-    .page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    main {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 100px 16px 40px;
-    }
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(16px);background:rgba(5,11,24,.72);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 0deg,var(--blue),var(--green),var(--violet),var(--blue));animation:spin 8s linear infinite;display:block}
+.nav-links{display:flex;gap:18px;font-size:.88rem;color:var(--muted)}
+.nav-links a{position:relative;padding:3px 0;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .25s}
+.nav-links a:hover::after{width:100%}
+@media(max-width:820px){.nav-links{display:none}}
 
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      backdrop-filter: blur(18px);
-      background: linear-gradient(to right, rgba(15,23,42,0.95), rgba(15,23,42,0.8));
-      border-bottom: 1px solid rgba(148,163,184,0.35);
-    }
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      color: var(--muted);
-    }
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      color: #e5e7eb;
-    }
-    .brand-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 2px solid rgba(148,163,184,0.7);
-      background: radial-gradient(circle at 30% 0, #38bdf8, #0f172a);
-    }
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      font-size: 0.9rem;
-    }
-    .nav-links a {
-      position: relative;
-      padding-bottom: 3px;
-    }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      transition: width 0.2s ease-out;
-    }
-    .nav-links a:hover::after {
-      width: 100%;
-    }
+/* HERO */
+.hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:34px;align-items:center;min-height:calc(100vh - 150px);padding:10px 0 30px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}}
+#bg{position:absolute;inset:-60px -30px 0;width:calc(100% + 60px);height:calc(100% + 60px);z-index:-1;opacity:.55;pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--muted);background:var(--panel)}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2s infinite}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;margin:14px 0 12px;letter-spacing:-.02em}
+.grad{background:linear-gradient(110deg,var(--blue),var(--green) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;border:1px solid transparent;font-weight:600;font-size:.92rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:linear-gradient(135deg,#1e88e5,#1565c0);box-shadow:0 12px 30px rgba(30,136,229,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(30,136,229,.6)}
+.btn-ghost{border-color:var(--line);background:var(--panel);color:var(--text)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue)}
+.cover{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(8px);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.cover h3{margin:0 0 4px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cover p{margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+.cov{margin:12px 0}
+.cov-top{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px}
+.cov-top b{font-weight:600}
+.bar{height:8px;border-radius:9px;background:rgba(148,163,184,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 32px;
-      align-items: center;
-    }
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: minmax(0, 1fr); }
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.5);
-      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), transparent 55%);
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(34,197,94,0.7);
-    }
-    .hero-title {
-      font-size: clamp(2.1rem, 3vw, 2.8rem);
-      margin: 0 0 8px;
-    }
-    .hero-highlight {
-      background: linear-gradient(120deg, #38bdf8, #22c55e);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 480px;
-      line-height: 1.6;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-    }
-    .btn {
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 0.92rem;
-      border: 1px solid transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      box-shadow: 0 12px 30px rgba(37,99,235,0.45);
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 18px 40px rgba(37,99,235,0.7);
-    }
-    .btn-ghost {
-      border-color: rgba(148,163,184,0.7);
-      color: var(--muted);
-      background: rgba(15,23,42,0.8);
-    }
-    .btn-ghost:hover {
-      transform: translateY(-1px);
-      background: rgba(15,23,42,1);
-    }
+/* SECTIONS */
+section{margin-top:70px;scroll-margin-top:84px}
+.sec-head{margin-bottom:18px}
+.eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+h2{margin:4px 0 6px;font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:720px;margin:0}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
 
-    .hero-card {
-      background: radial-gradient(circle at top, #1e293b, #020617);
-      border-radius: 24px;
-      padding: 20px 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(148,163,184,0.45);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: -80px;
-      background: radial-gradient(circle at 0 0, rgba(59,130,246,0.22), transparent 60%);
-      opacity: 0.8;
-      pointer-events: none;
-    }
-    .hero-card-inner {
-      position: relative;
-      z-index: 1;
-    }
-    .tag {
-      display: inline-flex;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      background: rgba(15,23,42,0.8);
-      border: 1px solid rgba(148,163,184,0.5);
-      margin: 2px;
-      color: var(--muted);
-    }
-    .hero-metrics {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .metric-label { color: #cbd5f5; font-size: 0.78rem; }
+/* MAP */
+.mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(8px)}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(60px,12vw,150px);align-items:stretch}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.links path{fill:none;stroke:rgba(148,163,184,.14);stroke-width:1.5;transition:stroke .3s,stroke-width .3s,opacity .3s}
+.links path.on{stroke-width:2.4;stroke-dasharray:7 9;animation:dash 1s linear infinite;filter:drop-shadow(0 0 6px currentColor)}
+.links path.dim{opacity:.25}
+.links circle{filter:drop-shadow(0 0 5px currentColor)}
+.col{position:relative;z-index:2}
+.projects{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.proj{--c:var(--blue);text-align:left;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(2,6,23,.72);transition:transform .3s,border-color .3s,box-shadow .3s,opacity .3s}
+.proj .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.proj strong{display:block;font-size:.95rem;line-height:1.25}
+.proj small{color:var(--muted);font-size:.78rem}
+.proj.active{border-color:var(--c);transform:translateX(8px);box-shadow:0 0 0 1px var(--c),0 18px 40px color-mix(in srgb,var(--c) 28%,transparent)}
+.proj.dim{opacity:.4}
+.bloc{margin-bottom:14px}
+.bloc:last-child{margin-bottom:0}
+.bloc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 7px;padding-left:2px}
+.bloc-h b{color:var(--text)}
+.bloc-h em{font-style:normal;font-size:.72rem;opacity:.9}
+.comp{--c:var(--blue);display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:7px 11px;margin-bottom:6px;border-radius:12px;border:1px solid var(--line);background:rgba(2,6,23,.72);font-size:.82rem;transition:transform .3s,border-color .3s,background .3s,opacity .3s,box-shadow .3s}
+.comp:last-child{margin-bottom:0}
+.comp b{flex:none;min-width:34px;text-align:center;padding:2px 6px;border-radius:7px;font-size:.72rem;background:rgba(148,163,184,.16);color:var(--text);transition:background .3s,color .3s}
+.comp.todo{color:var(--muted);border-style:dashed}
+.comp.active{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(2,6,23,.85));transform:translateX(-6px);box-shadow:0 0 22px color-mix(in srgb,var(--c) 35%,transparent)}
+.comp.active b{background:var(--c);color:#04101f}
+.comp.dim{opacity:.38}
+.info{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;min-height:150px}
+.info h3{margin:0 0 4px;font-size:1.05rem}
+.info .meta{color:var(--muted);font-size:.86rem;margin:0 0 12px}
+.proofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.proofs li{font-size:.86rem;color:var(--muted);padding:10px 12px;border-radius:12px;background:rgba(2,6,23,.6);border:1px solid var(--line);animation:rise .45s both}
+.proofs li b{color:var(--c,var(--blue));margin-right:6px}
+.hint{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin:16px 0 0}
+.hint span{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1.6s infinite}
+@media(max-width:900px){
+  .mapwrap{padding:16px}
+  .map{grid-template-columns:1fr;gap:18px}
+  .links{display:none}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .proj{padding:10px}
+  .proj .ic{width:34px;height:34px}
+  .proj.active{transform:none}
+  .comp.active{transform:none}
+}
+@media(max-width:520px){.projects{grid-template-columns:1fr}}
 
-    .section {
-      margin-top: 48px;
-      padding: 22px 20px;
-      border-radius: var(--radius);
-      background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(148,163,184,0.4);
-      box-shadow: 0 18px 40px rgba(15,23,42,0.7);
-    }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .section-title {
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .section-pill {
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-radius: 999px;
-      border: 1px solid rgba(148,163,184,0.5);
-      padding: 3px 8px;
-    }
-    .section-body { font-size: 0.93rem; color: var(--muted); line-height: 1.7; }
+/* PROJECT DETAIL */
+.project{display:grid;grid-template-columns:1fr 1.15fr;gap:26px;align-items:center;padding:26px;border-radius:24px;background:var(--panel);border:1px solid var(--line);margin-bottom:22px;backdrop-filter:blur(8px);scroll-margin-top:84px}
+.project:nth-of-type(even){grid-template-columns:1.15fr 1fr}
+.project:nth-of-type(even) .p-text{order:2}
+@media(max-width:900px){.project,.project:nth-of-type(even){grid-template-columns:1fr}.project:nth-of-type(even) .p-text{order:0}}
+.p-num{font-size:.78rem;letter-spacing:.14em;font-weight:700;color:var(--c)}
+.p-text h3{margin:4px 0 6px;font-size:1.5rem}
+.p-ctx{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.p-text ul{margin:0 0 14px;padding-left:18px;color:#cbd5e1;font-size:.9rem}
+.p-text li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.74rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:rgba(2,6,23,.6)}
+.chip.k{border-color:color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);cursor:pointer;transition:background .2s}
+.chip.k:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.status{display:inline-block;margin-bottom:10px;font-size:.74rem;padding:3px 10px;border-radius:99px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:var(--amber)}
+.scene{background:rgba(2,6,23,.8);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:hidden}
+.scene svg{width:100%;height:auto;display:block}
+.cap{font-size:.78rem;color:var(--muted);text-align:center;margin:8px 0 0}
 
-    .timeline {
-      border-left: 2px solid rgba(148,163,184,0.7);
-      margin-top: 12px;
-      padding-left: 18px;
-    }
-    .timeline-item {
-      position: relative;
-      margin-bottom: 14px;
-    }
-    .timeline-dot {
-      position: absolute;
-      left: -10px;
-      top: 3px;
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: #38bdf8;
-      box-shadow: 0 0 12px rgba(56,189,248,0.9);
-    }
-    .timeline-date {
-      font-size: 0.8rem;
-      color: #e5e7eb;
-      font-weight: 600;
-    }
-    .timeline-text {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+/* SVG common */
+.node{fill:#0b1426;stroke:rgba(148,163,184,.6);stroke-width:1.5}
+.lbl{fill:#cbd5e1;font-size:11px;font-family:inherit}
+.lbl.s{fill:#94a3b8;font-size:9.5px}
+.wire{stroke:rgba(148,163,184,.5);stroke-width:2;fill:none}
+.ok{fill:var(--green)}.bad{fill:var(--red)}
+.zone-dmz{fill:rgba(251,191,36,.06);stroke:rgba(251,191,36,.5);stroke-dasharray:5 5}
+.zone-lan{fill:rgba(56,189,248,.05);stroke:rgba(56,189,248,.45);stroke-dasharray:5 5}
+.tunnel{stroke:var(--violet);stroke-width:3;fill:none;stroke-dasharray:8 8;animation:dash 1s linear infinite}
+.disk{fill:#0b1426;stroke:var(--violet);stroke-width:1.5}
+.led{animation:blink 1.6s infinite}
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 16px;
-      margin-top: 14px;
-    }
-    @media (max-width: 800px) {
-      .grid-2 { grid-template-columns: minmax(0, 1fr); }
-    }
+/* Zephyr pipeline */
+.flow{display:flex;align-items:flex-start;justify-content:space-between;gap:0;padding:10px 4px 4px}
+.step{flex:1;text-align:center;position:relative;font-size:.74rem;color:var(--muted)}
+.step .dot{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;border:1px solid var(--line);background:#0b1426;animation:lit 10s infinite;animation-delay:calc(var(--i)*2s)}
+.step::after{content:"";position:absolute;top:22px;left:calc(50% + 28px);right:calc(-50% + 28px);height:2px;background:linear-gradient(90deg,var(--blue) 0 0) no-repeat,rgba(148,163,184,.3);background-size:0% 100%;animation:fill 10s infinite;animation-delay:calc(var(--i)*2s)}
+.step:last-child::after{display:none}
+.intra{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(11,20,38,.8)}
+.intra-h{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-bottom:8px}
+.intra-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;padding:6px 0;border-top:1px dashed rgba(148,163,184,.2)}
+.tog{width:34px;height:18px;border-radius:99px;background:rgba(148,163,184,.3);position:relative;flex:none}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;animation:tog 6s infinite;animation-delay:calc(var(--d)*1s)}
+.tog{animation:togbg 6s infinite;animation-delay:calc(var(--d)*1s)}
 
-    .card {
-      background: radial-gradient(circle at top left, rgba(56,189,248,0.08), rgba(15,23,42,0.98));
-      border-radius: 14px;
-      border: 1px solid rgba(148,163,184,0.45);
-      padding: 14px 14px 16px;
-      box-shadow: 0 12px 25px rgba(15,23,42,0.8);
-      font-size: 0.9rem;
-    }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 0.96rem;
-      color: #e5e7eb;
-    }
-    .card p { margin: 0; color: var(--muted); }
-    .chip-row { margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px; }
-    .chip {
-      font-size: 0.74rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(15,23,42,0.9);
-      border: 1px solid rgba(148,163,184,0.5);
-      color: var(--muted);
-    }
+/* VerySmart : schéma large */
+.project.wide{grid-template-columns:1fr}
+.project.wide .p-text{order:0}
+.project.wide>*{min-width:0}
+.vs{max-width:980px;margin:0 auto;width:100%}
+.vs svg{width:100%;height:auto;display:block}
+.vs .zone{fill:rgba(2,6,23,.55);stroke:rgba(148,163,184,.38);stroke-dasharray:5 5;stroke-width:1.5;transition:stroke .35s,fill .35s}
+.vs .zone.dmz{stroke:rgba(251,191,36,.55)}
+.vs .zone.fl{stroke:rgba(56,189,248,.4)}
+.vs .zone.syr{stroke:rgba(167,139,250,.55)}
+.vs .zname{fill:#94a3b8;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vs .dev{fill:#0b1426;stroke:rgba(148,163,184,.55);stroke-width:1.5;transition:stroke .35s,filter .35s}
+.vs .tx{fill:#cbd5e1;font-size:11px;text-anchor:middle}
+.vs .tx.s{fill:#94a3b8;font-size:9.5px}
+.vs .em{font-size:18px;text-anchor:middle}
+.vs .lk{fill:none;stroke:rgba(148,163,184,.38);stroke-width:2;transition:stroke .35s,stroke-width .35s}
+.vs .lk.in{stroke-width:1.5;stroke:rgba(148,163,184,.26)}
+.vs .lk.hot{stroke:var(--sc);stroke-width:3;filter:drop-shadow(0 0 5px var(--sc))}
+.vs g.hot .zone{stroke:var(--sc);fill:color-mix(in srgb,var(--sc) 9%,rgba(2,6,23,.55))}
+.vs g.hot .dev{stroke:var(--sc);filter:drop-shadow(0 0 7px var(--sc))}
+.vs-trail{fill:none;stroke:var(--sc);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.5;filter:drop-shadow(0 0 6px var(--sc))}
+.vs-pkt{fill:var(--sc);filter:drop-shadow(0 0 8px var(--sc))}
+#vsBadge{opacity:0;transition:opacity .25s}
+#vsBadge.show{opacity:1}
+#vsBadge circle{fill:#04101f;stroke:var(--sc);stroke-width:2}
+#vsBadge text{fill:var(--sc);font-size:13px;font-weight:700;text-anchor:middle}
+.vs-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+.vs-tab{font-size:.78rem;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(2,6,23,.6);color:var(--muted);transition:color .25s,border-color .25s,background .25s,box-shadow .25s}
+.vs-tab:hover{color:#fff;border-color:var(--c)}
+.vs-tab.on{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--c) 40%,transparent)}
+.vs-cap{min-height:3.4em;margin-top:12px;font-size:.9rem;color:#cbd5e1}
+.vs-cap b{color:var(--sc,#fff)}
+.vs-note{font-size:.76rem;color:var(--muted);text-align:center;margin:4px 0 0}
+@media(max-width:700px){.vs .scene{overflow-x:auto;-webkit-overflow-scrolling:touch}.vs svg{min-width:680px}.vs-cap{min-height:5em}}
 
-    .project-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 16px;
-      margin-top: 12px;
-    }
-    @media (max-width: 800px) {
-      .project-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-    .project-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 16px;
-      border: 1px solid rgba(148,163,184,0.45);
-      background: radial-gradient(circle at top, rgba(59,130,246,0.25), #020617);
-      padding: 14px 14px 40px;
-      box-shadow: 0 14px 35px rgba(15,23,42,0.95);
-      transition: transform 0.15s ease-out, box-shadow 0.15s;
-    }
-    .project-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 22px 50px rgba(15,23,42,1);
-    }
-    .project-title {
-      font-size: 0.98rem;
-      margin: 0 0 4px;
-      color: #e5e7eb;
-    }
-    .project-footer {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-      opacity: 0.9;
-    }
+/* TIMELINE / SKILLS */
+.tl{position:relative;margin-left:8px;padding-left:24px;border-left:2px solid var(--line)}
+.tl-i{position:relative;margin-bottom:18px}
+.tl-i::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 14px var(--blue)}
+.tl-i b{display:block;font-size:.9rem}
+.tl-i span{color:var(--muted);font-size:.86rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(8px)}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.9rem}
+.theme{font-weight:700;color:#fff;margin-bottom:6px}
+input,textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:rgba(2,6,23,.7);padding:10px 12px;color:var(--text);font:inherit;font-size:.9rem;margin-bottom:10px}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+footer{margin-top:60px;text-align:center;padding:22px 12px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
 
-    .theme-title { font-weight: 600; color: #e5e7eb; margin-top: 4px; }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 16px;
-      margin-top: 14px;
-    }
-    @media (max-width: 800px) {
-      .contact-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
-    .field label { color: #cbd5f5; }
-    .field input, .field textarea {
-      border-radius: 10px;
-      border: 1px solid rgba(148,163,184,0.6);
-      background: rgba(15,23,42,0.9);
-      padding: 8px 10px;
-      color: #e5e7eb;
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-    .field textarea { min-height: 90px; resize: vertical; }
-
-    footer {
-      text-align: center;
-      padding: 18px 12px 22px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid rgba(148,163,184,0.4);
-      margin-top: 30px;
-      background: rgba(15,23,42,0.98);
-    }
-  </style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.35)}}
+@keyframes dash{to{stroke-dashoffset:-32}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes lit{0%,24%,100%{border-color:var(--line);box-shadow:none;background:#0b1426}2%,20%{border-color:var(--blue);box-shadow:0 0 22px rgba(56,189,248,.55);background:rgba(56,189,248,.15)}}
+@keyframes fill{0%{background-size:0% 100%}20%,100%{background-size:100% 100%}}
+@keyframes tog{0%,15%{left:2px}25%,60%{left:18px}75%,100%{left:2px}}
+@keyframes togbg{0%,15%{background:rgba(148,163,184,.3)}25%,60%{background:var(--green)}75%,100%{background:rgba(148,163,184,.3)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#bg{display:none}}
+</style>
 </head>
 <body>
-  <div class="page">
-    <header class="navbar">
-      <div class="nav-inner">
-        <div class="nav-brand">
-          <div class="brand-avatar"></div>
-          <span>Raoul · BTS SIO SISR</span>
-        </div>
-        <nav class="nav-links">
-          <a href="#apropos">À propos</a>
-          <a href="#parcours">Parcours</a>
-          <a href="#competences">Compétences</a>
-          <a href="#projets">Projets</a>
-          <a href="#veille">Veille</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <main>
-      <!-- Hero -->
-      <section class="hero" id="top">
-        <div>
-          <div class="badge">
-            <span class="badge-dot"></span>
-            Étudiant en informatique · Option SISR
-          </div>
-          <h1 class="hero-title">
-            Raoul Aymar Malalou<br />
-            <span class="hero-highlight">Futur technicien systèmes & réseaux</span>
-          </h1>
-          <p class="hero-sub">
-            Étudiant en BTS SIO (Services Informatiques aux Organisations) – spécialité
-            SISR. Je me forme à l’administration des systèmes, aux réseaux Cisco,
-            à la gestion de parc et au support aux utilisateurs, avec comme objectif
-            d’évoluer vers l’administration réseau et la certification CCNA.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">
-              Me contacter
-            </a>
-            <a class="btn btn-ghost" href="#cv">
-              Voir mon CV
-            </a>
-          </div>
-        </div>
-
-        <aside class="hero-card">
-          <div class="hero-card-inner">
-            <p style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:#9ca3af; margin:0 0 6px;">Profil rapide</p>
-            <p style="margin:0 0 10px; font-size:0.9rem;">
-              Spécialité <b>SISR</b> · Systèmes & Réseaux<br />
-              Autonome, curieux, motivé pour apprendre et progresser dans l’infrastructure.
-            </p>
-            <div class="chip-row">
-              <span class="chip">Cisco CLI</span>
-              <span class="chip">Windows Server</span>
-              <span class="chip">Linux (Debian/Ubuntu)</span>
-              <span class="chip">GLPI · OCS Inventory</span>
-              <span class="chip">Active Directory</span>
-            </div>
-            <div class="hero-metrics">
-              <div>
-                <div class="metric-label">Formation</div>
-                <div>BTS SIO 1<sup>re</sup> année</div>
-              </div>
-              <div>
-                <div class="metric-label">Spécialité</div>
-                <div>SISR</div>
-              </div>
-              <div>
-                <div class="metric-label">Objectif</div>
-                <div>Stage fin d’année</div>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </section>
-
-      <!-- À propos -->
-      <section class="section" id="apropos">
-        <div class="section-header">
-          <div class="section-title">À propos de moi</div>
-        <!-- commentaire  <div class="section-pill">Présentation personnelle</div>  --> 
-        </div>
-        <div class="section-body">
-          Je m’appelle <b>Raoul Aymar Malalou Zeineddine</b> et je suis actuellement étudiant en
-          <b>BTS SIO</b>, option <b>SISR</b>. Avant d’intégrer cette formation, mon parcours était plutôt
-          orienté en licence Electronique, Energie Electrique, Automatique , ce qui m’a permis de développer 
-          une curiosité naturelle et une certaine rigueur de travail.<br /><br />
-          Attiré par le domaine de l’informatique et des nouvelles technologies, j’ai choisi de me
-          réorienter vers les systèmes et réseaux. Je souhaite aujourd’hui mettre mes compétences au
-          service d’une équipe, progresser sur le terrain et construire un projet professionnel solide
-          dans l’infrastructure informatique.
-        </div>
-      </section>
-
-      <!-- Parcours -->
-      <section class="section" id="parcours">
-        <div class="section-header">
-          <div class="section-title">Parcours & formation</div>
-          <!-- <div class="section-pill">Du bac au BTS SIO</div>  -->
-        </div>
-        <div class="section-body">
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">2021 – Baccalauréat</div>
-              <div class="timeline-text">
-                Obtention du baccalauréat, parcours initial orienté vers les math et l'informatique .
-                
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-             <!--  <div class="timeline-date">2022 – 2023 certification en langue turque </div> -->
-              <div class="timeline-text">
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">2024</div>
-              <div class="timeline-text">
-                Inscription en L1 EEA à l'université de Toulouse .
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-date">2025 – 2026</div>
-              <div class="timeline-text">
-                Première année de BTS SIO option SISR (en cours) : montée en compétences sur les environnements
-                Windows et Linux, le matériel réseau Cisco, la gestion d’incidents et la mise en place de services
-                réseau.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Formation & compétences -->
-      <section class="section" id="competences">
-        <div class="section-header">
-          <div class="section-title">Formation BTS SIO SISR & compétences</div>
-          <div class="section-pill">1<sup>re</sup> année · Option SISR</div>
-        </div>
-        <div class="section-body">
-          <p>
-            Le <b>BTS SIO (Services Informatiques aux Organisations)</b> forme des techniciens capables
-            de mettre en place, administrer, sécuriser et maintenir des solutions informatiques.
-            L’option <b>SISR (Solutions d’Infrastructure, Systèmes et Réseaux)</b> est spécialisée dans
-            l’administration des réseaux, des serveurs et des services d’infrastructure.
-          </p>
-          <div class="grid-2">
-            <div class="card">
-              <h3>Systèmes & réseaux</h3>
-              <p>
-                Installation et configuration de postes et de serveurs sous Windows et Linux, gestion
-                des utilisateurs et des ressources, mise en place de services réseau.
-              </p>
-              <div class="chip-row">
-                <span class="chip">Windows 11 / Windows Server</span>
-                <span class="chip">Debian / Ubuntu</span>
-                <span class="chip">DHCP / DNS</span>
-                <span class="chip">Active Directory & GPO</span>
-              </div>
-            </div>
-            <div class="card">
-              <h3>Réseaux & Cisco</h3>
-              <p>
-                Configuration de switchs et routeurs Cisco en CLI, création de VLAN, trunk, routage
-                inter-VLAN (router-on-a-stick), notions de sécurité réseau.
-              </p>
-              <div class="chip-row">
-                <span class="chip">VLAN & Trunk</span>
-                <span class="chip">Router-on-a-stick</span>
-                <span class="chip">Routage statique</span>
-                <span class="chip">Préparation CCNA</span>
-              </div>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="card">
-              <h3>Gestion de parc & support</h3>
-              <p>
-                Utilisation d’outils de gestion de parc et de helpdesk pour suivre les incidents, les
-                demandes des utilisateurs et le matériel.
-              </p>
-              <div class="chip-row">
-                <span class="chip">GLPI</span>
-                <span class="chip">OCS Inventory</span>
-                <span class="chip">Gestion d’incidents</span>
-              </div>
-            </div>
-            <div class="card">
-              <h3>Métiers visés</h3>
-              <p>
-                Je souhaite m’orienter vers des métiers liés à l’infrastructure et à l’assistance :
-              </p>
-              <ul style="margin:6px 0 0 16px; padding:0;">
-                <li>Technicien systèmes et réseaux</li>
-                <li>Technicien support informatique / helpdesk</li>
-                <li>Administrateur réseau junior</li>
-                <li>Gestionnaire de parc informatique</li>
-              </ul>
-              <p style="margin-top:6px; font-size:0.8rem;">
-               
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projets -->
-      <section class="section" id="projets">
-        <div class="section-header">
-          <div class="section-title">Projets & réalisations</div>
-          <div class="section-pill">Vignettes</div>
-        </div>
-        <div class="section-body">
-          <p>
-            Voici quelques réalisations en cours ou à venir durant la première année de BTS SIO.
-          </p>
-          <div class="project-grid" >
-            <article class="project-card" >
-              <h3 class="project-title">Atelier 2 – Projet SISR</h3>
-              <p style="font-size:0.86rem; color:var(--muted);">
-               A METTRE A JOUR!!!!
-                  
-              </p>
-            <a class="btn btn-primary" href="">
-             voir le projet (PDF) NON FONCTIONELLE POINTANT LES ELEMENTS EN FONCTION DES 
-            </a>
-              <div class="project-footer">
-            
-                <span>Réalisation en cours</span>
-                <span>► Voir plus tard</span>  
-              </div>
-            </article>
-
-            <article class="project-card">
-              <h3 class="project-title">Stage de 1<sup>re</sup> année</h3>
-              <p style="font-size:0.86rem; color:var(--muted);">
-               A REFAIRE 
-              </p>
-              <div class="project-footer">
-                <span>À venir</span>
-                <span>► En cours</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CV -->
-      <section class="section" id="cv">
-        <div class="section-header">
-          <div class="section-title">Curriculum Vitae</div>
-          <div class="section-pill">Version PDF téléchargeable</div>
-        </div>
-        <div class="section-body">
-          <p>
-            Mon CV détaillé est disponible au format PDF. Il présente mon parcours, mes compétences
-            techniques (réseaux, systèmes, outils de gestion de parc), mes atouts personnels ainsi que
-            mes objectifs professionnels.
-          </p>
-          <p style="margin-top:10px;">
-            <a class="btn btn-primary" href="CV_Raoul_Malalou***.pdf">
-              Télécharger mon CV (PDF)
-            </a>
-          </p>
-        </div>
-      </section>
-
-      <!-- Veille -->
-      <section class="section" id="veille">
-        <div class="section-header">
-          <div class="section-title">Veille informationnelle</div>
-          <div class="section-pill">Cybersécurité & réseaux</div>
-        </div>
-        <div class="section-body">
-          <p>
-            Pour rester informé des évolutions rapides du secteur informatique, j’ai mis en place
-            une veille informationnelle structurée. Elle s’appuie sur plusieurs dispositifs :
-          </p>
-          <ul style="margin:8px 0 10px 18px;">
-            <li>Google Alerts (mots-clés : cybersécurité, ransomware, Cisco, CCNA, réseau).</li>
-            <li>Flux RSS via Feedly (sites : Le Monde Informatique, ZDNet, blogs spécialisés).</li>
-            <li>Chaînes YouTube orientées réseau et systèmes (ex : NetworkChuck, Cisco).</li>
-          </ul>
-          <div class="grid-2">
-            <div class="card">
-              <div class="theme-title">Thème 1 : Cybersécurité</div>
-              <p>
-                La cybersécurité est un enjeu majeur pour toutes les organisations. Je surveille
-                l’actualité liée aux attaques (ransomwares, phishing), aux vulnérabilités et aux
-                bonnes pratiques à appliquer sur les systèmes et réseaux. Ce thème est important car
-                un technicien systèmes et réseaux doit être capable de sécuriser les infrastructures
-                qu’il administre.
-              </p>
-            </div>
-            <div class="card">
-              <div class="theme-title">Thème 2 : Réseaux & Cisco / CCNA</div>
-              <p>
-                Je m’intéresse également aux technologies réseau et particulièrement à l’écosystème
-                Cisco, en lien avec la préparation de la certification CCNA. Je suis les évolutions
-                des protocoles, les bonnes pratiques de configuration, les nouveautés matérielles et
-                les retours d’expérience d’autres professionnels.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section class="section" id="contact">
-        <div class="section-header">
-          <div class="section-title">Contact</div>
-          <div class="section-pill">Coordonnées</div>
-        </div>
-        <div class="section-body">
-          <div class="contact-grid">
-            <div>
-              <!-- FORMULAIRE QUI ENVOIE UN MAIL -->
-              <form action="send_mail.php" method="POST">
-               <div class="card">
-                <h3>Coordonnées</h3>
-                <p>
-                  <b>Nom :</b> Raoul Aymar Malalou Zeineddine<br />
-                  <b>Formation :</b> BTS SIO – Option SISR<br />
-                  <b>E-mail :</b> malalouraoul@gmail.com<br />
-                </p>
-                <p style="margin-top:8px; font-size:0.8rem; color:var(--muted);">
-                  N’hésitez pas à me contacter via le formulaire ci-contre pour toute demande
-                  de renseignement, de stage ou d’entretien.
-                </p>
-              </div>
-              </form>
-            </div>
-            <div>
-             
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        Portfolio BTS SIO SISR – Raoul Aymar Malalou Zeineddine — 2025
-      </footer>
-    </main>
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><i></i><span>Raoul · BTS SIO SISR</span></a>
+    <nav class="nav-links">
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#veille">Veille</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="bg"></canvas>
+    <div>
+      <div class="badge"><b></b>BTS SIO · option SISR · Toulouse</div>
+      <h1>Raoul Aymar<br />Malalou Zeineddine<br /><span class="grad">Systèmes &amp; réseaux</span></h1>
+      <p class="sub">Étudiant en BTS SIO option SISR (Solutions d'Infrastructure, Systèmes et Réseaux), en préparation de la certification CCNA. Ce portfolio relie chacun de mes projets aux compétences du référentiel : chaque compétence est prouvée par une réalisation.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#competences">Explorer mes compétences</a>
+        <a class="btn btn-ghost" href="#contact">Recherche d'alternance · me contacter</a>
+      </div>
+    </div>
+    <aside class="cover">
+      <h3>Couverture du référentiel</h3>
+      <p>Compétences du BTS SIO SISR déjà démontrées par un projet.</p>
+      <div id="cover"></div>
+    </aside>
+  </div>
+
+  <!-- MAP -->
+  <section id="competences" class="reveal">
+    <div class="sec-head">
+      <div class="eyebrow">Référentiel BTS SIO SISR</div>
+      <h2>Mes projets, reliés aux compétences</h2>
+      <p class="lead">Chaque projet à gauche est relié aux compétences officielles qu'il démontre à droite. La carte se parcourt toute seule ; passe la souris (ou touche) sur un projet ou une compétence pour la suivre toi-même.</p>
+    </div>
+    <div class="mapwrap">
+      <div class="map" id="map">
+        <svg class="links" id="links"></svg>
+        <div class="col projects" id="projCol"></div>
+        <div class="col" id="compCol"></div>
+      </div>
+      <div class="info" id="info"></div>
+      <p class="hint"><span></span><em id="hintTxt" style="font-style:normal">Lecture automatique en cours…</em></p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projets">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Réalisations</div>
+      <h2>Les projets en détail</h2>
+      <p class="lead">Chaque schéma s'anime pour montrer ce que le projet fait. Les badges colorés renvoient aux compétences du référentiel.</p>
+    </div>
+
+    <!-- Zephyr -->
+    <article class="project reveal" id="proj-zephyr" style="--c:#38bdf8">
+      <div class="p-text">
+        <div class="p-num">PROJET 01 · STAGE</div>
+        <h3>Support N1/N2 · Groupe Zephyr</h3>
+        <p class="p-ctx">Projet Ségur (digitalisation de la santé) · Paris · environ 2 mois</p>
+        <ul>
+          <li>Support utilisateurs niveau 1 et 2 : accompagnement, diagnostic, résolution ou escalade.</li>
+          <li>Gestion des incidents et des demandes dans Jira, du ticket jusqu'à la clôture.</li>
+          <li>Administration des utilisateurs et des accès depuis l'intranet d'entreprise (sans Active Directory) : arrivée des nouveaux salariés, droits, accès aux fichiers.</li>
+        </ul>
+        <div class="chips" data-comps="zephyr"></div>
+        <div class="chips" style="margin-top:8px"><span class="chip">Jira</span><span class="chip">Intranet admin</span><span class="chip">Support N1/N2</span></div>
+      </div>
+      <div>
+        <div class="scene">
+          <div class="flow">
+            <div class="step" style="--i:0"><div class="dot">🙋</div>Utilisateur<br />signale</div>
+            <div class="step" style="--i:1"><div class="dot">🎫</div>Ticket<br />Jira</div>
+            <div class="step" style="--i:2"><div class="dot">🎧</div>Support<br />N1</div>
+            <div class="step" style="--i:3"><div class="dot">🛠️</div>Escalade<br />N2</div>
+            <div class="step" style="--i:4"><div class="dot">✅</div>Résolu<br />clôturé</div>
+          </div>
+          <div class="intra">
+            <div class="intra-h"><span>Intranet · administration des accès</span><span>Nouveau salarié</span></div>
+            <div class="intra-row"><span>📁 Accès dossier équipe</span><i class="tog" style="--d:0"></i></div>
+            <div class="intra-row"><span>🧾 Droits applicatifs</span><i class="tog" style="--d:.5"></i></div>
+            <div class="intra-row"><span>🔐 Compte intranet activé</span><i class="tog" style="--d:1"></i></div>
+          </div>
+        </div>
+        <p class="cap">Du signalement à la clôture, et gestion des droits depuis l'intranet.</p>
+      </div>
+    </article>
+
+    <!-- VerySmart -->
+    <article class="project wide reveal" id="proj-smartlink" style="--c:#22c55e">
+      <div class="p-text">
+        <div class="p-num">PROJET 02 · ACADÉMIQUE</div>
+        <h3>Réseau d'entreprise VerySmart</h3>
+        <p class="p-ctx">Maquette Packet Tracer · cadre BTS SIO</p>
+        <span class="status">Maquette en cours de finalisation</span>
+        <ul>
+          <li>Réseau d'entreprise sur trois étages : un switch d'accès par étage (postes, téléphones IP), tous reliés à un switch central.</li>
+          <li>Une zone serveurs (SYR) et une DMZ pour les serveurs exposés, séparées du réseau des étages.</li>
+          <li>Routage par défaut, routage statique et RIP, segmentation en VLAN, ACL pour contrôler les flux entrants.</li>
+        </ul>
+        <div class="chips" data-comps="smartlink"></div>
+        <div class="chips" style="margin-top:8px"><span class="chip">Packet Tracer</span><span class="chip">Switchs 2960</span><span class="chip">VLAN</span><span class="chip">DMZ</span><span class="chip">ACL</span><span class="chip">RIP</span><span class="chip">Routage statique</span><span class="chip">Routage par défaut</span></div>
+      </div>
+      <div class="vs">
+        <div class="scene"><div id="vsRoot"></div></div>
+        <div class="vs-tabs" id="vsTabs"></div>
+        <p class="cap vs-cap" id="vsCap"></p>
+        <p class="vs-note">Flux types qui illustrent l'architecture de la maquette. Touche un flux pour le rejouer en boucle, touche-le à nouveau pour reprendre la lecture.</p>
+        <p class="vs-note"><a href="maquette-verysmart.png" target="_blank" rel="noopener" style="color:var(--c);text-decoration:underline">Voir la capture de la maquette sous Packet Tracer</a></p>
+      </div>
+    </article>
+
+    <!-- NAS -->
+    <article class="project reveal" id="proj-nas" style="--c:#a78bfa">
+      <div class="p-text">
+        <div class="p-num">PROJET 03 · PERSONNEL</div>
+        <h3>NAS accessible en VPN</h3>
+        <p class="p-ctx">Projet personnel en cours · Raspberry Pi 5</p>
+        <span class="status">En cours de réalisation</span>
+        <ul>
+          <li>Conception d'un serveur de stockage personnel à base de Raspberry Pi 5.</li>
+          <li>Accès à distance à travers un tunnel VPN chiffré.</li>
+          <li>Redondance des disques (RAID) pour protéger les données.</li>
+        </ul>
+        <div class="chips" data-comps="nas"></div>
+        <div class="chips" style="margin-top:8px"><span class="chip">Raspberry Pi 5</span><span class="chip">VPN</span><span class="chip">RAID</span><span class="chip">Linux</span></div>
+      </div>
+      <div>
+        <div class="scene">
+          <svg viewBox="0 0 640 250" role="img" aria-label="Schéma animé : un ordinateur nomade se connecte au NAS par un tunnel VPN">
+            <!-- laptop -->
+            <rect class="node" x="30" y="86" width="86" height="56" rx="7"/>
+            <rect x="22" y="146" width="102" height="8" rx="4" fill="#1e293b" stroke="rgba(148,163,184,.5)"/>
+            <text class="lbl s" x="73" y="118" text-anchor="middle">PC nomade</text>
+            <text class="lbl s" x="73" y="176" text-anchor="middle">hors du domicile</text>
+            <!-- box -->
+            <rect class="node" x="276" y="94" width="86" height="46" rx="10"/>
+            <text class="lbl" x="319" y="114" text-anchor="middle">Box · serveur</text><text class="lbl s" x="319" y="128" text-anchor="middle">VPN</text>
+            <!-- tunnel -->
+            <path d="M118,117 H276" stroke="rgba(167,139,250,.18)" stroke-width="16" stroke-linecap="round" fill="none"/>
+            <path class="tunnel" d="M118,117 H276"/>
+            <path d="M362,117 H452" class="wire"/>
+            <text class="lbl s" x="197" y="86" text-anchor="middle" fill="#a78bfa">Tunnel VPN chiffré</text>
+            <text x="197" y="64" text-anchor="middle" font-size="18">🔒</text>
+            <!-- NAS -->
+            <rect class="node" x="452" y="50" width="160" height="150" rx="14" style="stroke:#a78bfa"/>
+            <text class="lbl" x="532" y="72" text-anchor="middle">NAS · Raspberry Pi 5</text>
+            <g>
+              <rect class="disk" x="470" y="86" width="124" height="26" rx="6"/><circle class="ok led" cx="580" cy="99" r="3.5"/><text class="lbl s" x="480" y="103">Disque 1</text>
+              <rect class="disk" x="470" y="118" width="124" height="26" rx="6"/><circle class="ok led" cx="580" cy="131" r="3.5" style="animation-delay:.5s"/><text class="lbl s" x="480" y="135">Disque 2</text>
+              <rect class="disk" x="470" y="150" width="124" height="26" rx="6"/><circle class="ok led" cx="580" cy="163" r="3.5" style="animation-delay:1s"/><text class="lbl s" x="480" y="167">Disque 3</text>
+            </g>
+            <text class="lbl s" x="532" y="194" text-anchor="middle" fill="#a78bfa">RAID · données protégées</text>
+            <!-- data packets -->
+            <g fill="#a78bfa">
+              <rect width="10" height="10" rx="2" y="-5" x="-5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M118,117 H452"/></rect>
+              <rect width="10" height="10" rx="2" y="-5" x="-5"><animateMotion dur="2.4s" begin="-.8s" repeatCount="indefinite" path="M118,117 H452"/></rect>
+              <rect width="10" height="10" rx="2" y="-5" x="-5"><animateMotion dur="2.4s" begin="-1.6s" repeatCount="indefinite" path="M118,117 H452"/></rect>
+            </g>
+            <!-- no direct exposure -->
+            <text class="lbl s" x="319" y="190" text-anchor="middle" fill="#9ca3af">Internet</text>
+            <path d="M270,205 H368" stroke="rgba(148,163,184,.3)" stroke-dasharray="3 5"/>
+          </svg>
+        </div>
+        <p class="cap">Les données circulent uniquement dans le tunnel chiffré vers le NAS.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- PARCOURS -->
+  <section id="parcours" class="reveal">
+    <div class="sec-head">
+      <div class="eyebrow">Parcours</div>
+      <h2>De l'électronique à l'infrastructure</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>À propos</h3>
+        <p>Je suis <b>Raoul</b>, étudiant en <b>BTS SIO option SISR</b> en formation à distance (CNED), basé à Toulouse. Après une première année de licence EEA (Électronique, Énergie électrique, Automatique), je me suis réorienté vers l'informatique, attiré par les réseaux et l'administration des systèmes.</p>
+        <p>Je prépare la certification <b>CCNA</b> et je recherche une <b>alternance</b> en systèmes et réseaux pour progresser sur le terrain.</p>
+        <p>Français natif · anglais courant · permis B.</p>
+      </div>
+      <div class="card">
+        <div class="tl">
+          <div class="tl-i"><b>2021 · Baccalauréat</b><span>Parcours orienté mathématiques et informatique.</span></div>
+          <div class="tl-i"><b>2024 · L1 EEA</b><span>Université de Toulouse.</span></div>
+          <div class="tl-i"><b>2025 · BTS SIO SISR</b><span>Windows, Linux, réseau Cisco, gestion d'incidents, services réseau.</span></div>
+          <div class="tl-i"><b>2026 · Stage Groupe Zephyr</b><span>Support N1/N2 sur le projet Ségur.</span></div>
+          <div class="tl-i"><b>Aujourd'hui</b><span>BTS SIO SISR · préparation CCNA · recherche d'alternance.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Outils &amp; technologies</h3>
+      <div class="chips">
+        <span class="chip">Cisco CLI</span><span class="chip">Packet Tracer</span><span class="chip">VLAN / Trunk</span><span class="chip">ACL</span><span class="chip">RIP / routage statique</span><span class="chip">Windows Server</span><span class="chip">Active Directory &amp; GPO</span><span class="chip">Debian / Ubuntu</span><span class="chip">DHCP / DNS</span><span class="chip">GLPI</span><span class="chip">OCS Inventory</span><span class="chip">Jira</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV -->
+  <section id="cv" class="reveal">
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+      <div>
+        <h3>Curriculum Vitae</h3>
+        <p style="margin:0">Parcours, compétences techniques et expériences, au format PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="CV_Raoul_Malalou.pdf" download>Télécharger mon CV (PDF)</a>
+    </div>
+  </section>
+
+  <!-- VEILLE -->
+  <section id="veille" class="reveal">
+    <div class="sec-head">
+      <div class="eyebrow">Veille informationnelle</div>
+      <h2>Cybersécurité &amp; réseaux</h2>
+      <p class="lead">Une veille structurée pour suivre l'évolution du secteur.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="theme">Mes sources</div>
+        <ul>
+          <li>Google Alerts (cybersécurité, ransomware, Cisco, CCNA, réseau).</li>
+          <li>Flux RSS via Feedly (Le Monde Informatique, ZDNet, blogs spécialisés).</li>
+          <li>Chaînes YouTube réseau et systèmes (NetworkChuck, Cisco).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="theme">Thème 1 · Cybersécurité</div>
+        <p>Attaques (ransomwares, phishing), vulnérabilités et bonnes pratiques : un technicien systèmes et réseaux doit savoir sécuriser les infrastructures qu'il administre.</p>
+        <div class="theme" style="margin-top:10px">Thème 2 · Réseaux &amp; Cisco / CCNA</div>
+        <p>Évolution des protocoles, bonnes pratiques de configuration et retours d'expérience, en lien avec ma préparation du CCNA.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="sec-head">
+      <div class="eyebrow">Contact</div>
+      <h2>Parlons de votre alternance</h2>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Coordonnées</h3>
+        <p><b>Nom :</b> Raoul Aymar Malalou Zeineddine<br /><b>Formation :</b> BTS SIO · option SISR<br /><b>Ville :</b> Toulouse<br /><b>E-mail :</b> <a href="mailto:malalouraoul@gmail.com" style="color:var(--blue)">malalouraoul@gmail.com</a></p>
+        <button class="btn btn-ghost" id="copy" type="button">Copier l'adresse e-mail</button>
+      </div>
+      <form class="card" id="form">
+        <h3>Envoyer un message</h3>
+        <input id="f-name" placeholder="Votre nom" required />
+        <input id="f-sub" placeholder="Objet" required />
+        <textarea id="f-msg" placeholder="Votre message" required></textarea>
+        <button class="btn btn-primary" type="submit">Ouvrir mon application mail</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>Portfolio BTS SIO SISR · Raoul Aymar Malalou Zeineddine · 2026</footer>
+</main>
+
+<script>
+/* ---------- DATA ---------- */
+const BLOCS = [
+  {id:'B1', name:'Support et mise à disposition de services informatiques', color:'#38bdf8'},
+  {id:'B2', name:'Administration des systèmes et des réseaux', color:'#22c55e'},
+  {id:'B3', name:'Cybersécurité des services informatiques', color:'#a78bfa'}
+];
+const COMPS = [
+  {id:'B1.1', b:'B1', t:'Gérer le patrimoine informatique'},
+  {id:'B1.2', b:'B1', t:'Répondre aux incidents et demandes d\u2019assistance'},
+  {id:'B1.3', b:'B1', t:'Développer la présence en ligne'},
+  {id:'B1.4', b:'B1', t:'Travailler en mode projet'},
+  {id:'B1.5', b:'B1', t:'Mettre à disposition un service informatique'},
+  {id:'B1.6', b:'B1', t:'Organiser son développement professionnel'},
+  {id:'B2.1', b:'B2', t:'Concevoir une solution d\u2019infrastructure réseau'},
+  {id:'B2.2', b:'B2', t:'Installer, tester et déployer une solution'},
+  {id:'B2.3', b:'B2', t:'Exploiter, dépanner et superviser'},
+  {id:'B3.1', b:'B3', t:'Protéger les données à caractère personnel'},
+  {id:'B3.2', b:'B3', t:'Préserver l\u2019identité numérique'},
+  {id:'B3.3', b:'B3', t:'Sécuriser les équipements et les usages'},
+  {id:'B3.4', b:'B3', t:'Garantir disponibilité, intégrité, confidentialité'},
+  {id:'B3.5', b:'B3', t:'Assurer la cybersécurité d\u2019une infrastructure'}
+];
+const PROJECTS = [
+  {id:'zephyr', ic:'🎧', name:'Stage Groupe Zephyr', tag:'Support N1/N2 · Jira · intranet', color:'#38bdf8', anchor:'#proj-zephyr',
+    proofs:{
+      'B1.2':'Traitement des tickets N1/N2 sous Jira : diagnostic, résolution ou escalade, suivi jusqu\u2019à la clôture.',
+      'B1.4':'Intégré à l\u2019équipe du projet Ségur : priorités, suivi et échanges autour des tickets.',
+      'B1.5':'Accompagnement des utilisateurs (niveau 1) pour l\u2019usage et la prise en main des services.',
+      'B3.3':'Gestion des droits et des accès depuis l\u2019intranet d\u2019administration : arrivées de salariés, accès aux fichiers.'}},
+  {id:'smartlink', ic:'🌐', name:'Réseau VerySmart', tag:'Maquette Packet Tracer', color:'#22c55e', anchor:'#proj-smartlink',
+    proofs:{
+      'B2.1':'Conception du réseau de l\u2019entreprise VerySmart : trois étages, zone serveurs (SYR) et DMZ.',
+      'B2.2':'Configuration des switches et du routeur : VLAN, routage par défaut, routage statique, RIP.',
+      'B2.3':'Tests de connectivité et dépannage de la maquette.',
+      'B3.5':'DMZ et filtrage par ACL pour protéger le réseau interne.'}},
+  {id:'nas', ic:'🗄️', name:'NAS accessible en VPN', tag:'Projet personnel', color:'#a78bfa', anchor:'#proj-nas',
+    proofs:{
+      'B2.1':'Choix des composants, du stockage et du mode d\u2019accès distant.',
+      'B2.2':'Installation et configuration du NAS et de l\u2019accès VPN.',
+      'B3.4':'Redondance du stockage (RAID) pour la disponibilité et l\u2019intégrité des données.',
+      'B3.5':'Accès distant via un tunnel VPN chiffré plutôt qu\u2019une exposition directe des services.'}},
+  {id:'veille', ic:'📡', name:'Veille, CCNA & portfolio', tag:'Développement professionnel', color:'#fbbf24', anchor:'#veille',
+    proofs:{
+      'B1.3':'Conception et mise en ligne de ce portfolio.',
+      'B1.6':'Veille structurée (Google Alerts, Feedly, YouTube) et préparation de la certification CCNA.'}}
+];
+const blocColor = id => BLOCS.find(b=>b.id===id).color;
+const compProjects = id => PROJECTS.filter(p=>p.proofs[id]);
+
+/* ---------- COVERAGE (hero) ---------- */
+(function(){
+  const box = document.getElementById('cover');
+  BLOCS.forEach(b=>{
+    const all = COMPS.filter(c=>c.b===b.id);
+    const done = all.filter(c=>compProjects(c.id).length);
+    const d = document.createElement('div'); d.className='cov';
+    d.innerHTML = `<div class="cov-top"><b>${b.id} · ${b.name}</b><span>${done.length}/${all.length}</span></div><div class="bar"><i style="background:${b.color}" data-w="${done.length/all.length*100}"></i></div>`;
+    box.appendChild(d);
+  });
+  setTimeout(()=>box.querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%'),400);
+})();
+
+/* ---------- MAP ---------- */
+const projCol = document.getElementById('projCol');
+const compCol = document.getElementById('compCol');
+const svg = document.getElementById('links');
+const info = document.getElementById('info');
+const hintTxt = document.getElementById('hintTxt');
+const map = document.getElementById('map');
+
+PROJECTS.forEach(p=>{
+  const el = document.createElement('button');
+  el.className='proj'; el.dataset.id=p.id; el.style.setProperty('--c',p.color); el.type='button';
+  el.innerHTML = `<span class="ic">${p.ic}</span><span><strong>${p.name}</strong><small>${p.tag}</small></span>`;
+  projCol.appendChild(el);
+});
+BLOCS.forEach(b=>{
+  const wrap = document.createElement('div'); wrap.className='bloc';
+  const list = COMPS.filter(c=>c.b===b.id);
+  const done = list.filter(c=>compProjects(c.id).length).length;
+  wrap.innerHTML = `<div class="bloc-h"><span><b style="color:${b.color}">${b.id}</b> · ${b.name}</span><em>${done}/${list.length}</em></div>`;
+  list.forEach(c=>{
+    const el = document.createElement('button');
+    el.type='button'; el.className='comp'+(compProjects(c.id).length?'':' todo'); el.dataset.id=c.id; el.style.setProperty('--c',b.color);
+    el.innerHTML = `<b>${c.id}</b><span>${c.t}</span>`;
+    wrap.appendChild(el);
+  });
+  compCol.appendChild(wrap);
+});
+
+const NS='http://www.w3.org/2000/svg';
+let paths=[];
+function drawLinks(){
+  svg.innerHTML=''; paths=[];
+  if(getComputedStyle(svg).display==='none') return;
+  const m = map.getBoundingClientRect();
+  PROJECTS.forEach(p=>{
+    const pe = projCol.querySelector(`[data-id="${p.id}"]`).getBoundingClientRect();
+    Object.keys(p.proofs).forEach(cid=>{
+      const ce = compCol.querySelector(`[data-id="${cid}"]`).getBoundingClientRect();
+      const x1=pe.right-m.left, y1=pe.top+pe.height/2-m.top;
+      const x2=ce.left-m.left, y2=ce.top+ce.height/2-m.top;
+      const dx=(x2-x1)*.5;
+      const path=document.createElementNS(NS,'path');
+      path.setAttribute('d',`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`);
+      path.dataset.p=p.id; path.dataset.c=cid; path.style.color=p.color;
+      svg.appendChild(path); paths.push(path);
+    });
+  });
+  render();
+}
+
+let sel=null;
+function render(){
+  const pEls=[...projCol.children], cEls=[...compCol.querySelectorAll('.comp')];
+  let actP=new Set(), actC=new Set();
+  if(sel){
+    if(sel.type==='p'){ actP.add(sel.id); Object.keys(PROJECTS.find(p=>p.id===sel.id).proofs).forEach(c=>actC.add(c)); }
+    else { actC.add(sel.id); compProjects(sel.id).forEach(p=>actP.add(p.id)); }
+  }
+  pEls.forEach(e=>{e.classList.toggle('active',actP.has(e.dataset.id)); e.classList.toggle('dim',!!sel&&!actP.has(e.dataset.id));});
+  cEls.forEach(e=>{
+    e.classList.toggle('active',actC.has(e.dataset.id)); e.classList.toggle('dim',!!sel&&!actC.has(e.dataset.id));
+    if(actC.has(e.dataset.id)&&sel.type==='p') e.style.setProperty('--c',PROJECTS.find(p=>p.id===sel.id).color);
+    else e.style.setProperty('--c',blocColor(COMPS.find(c=>c.id===e.dataset.id).b));
+  });
+  svg.querySelectorAll('circle').forEach(c=>c.remove());
+  paths.forEach(pa=>{
+    const on = sel && (sel.type==='p'?pa.dataset.p===sel.id:pa.dataset.c===sel.id);
+    pa.classList.toggle('on',!!on); pa.classList.toggle('dim',!!sel&&!on);
+    if(on){
+      const c=document.createElementNS(NS,'circle'); c.setAttribute('r','4'); c.style.color=pa.style.color; c.setAttribute('fill',pa.style.color);
+      const a=document.createElementNS(NS,'animateMotion'); a.setAttribute('dur','1.8s'); a.setAttribute('repeatCount','indefinite'); a.setAttribute('path',pa.getAttribute('d'));
+      c.appendChild(a); svg.appendChild(c);
+    }
+  });
+  renderInfo();
+}
+function renderInfo(){
+  if(!sel){ info.innerHTML=''; return; }
+  if(sel.type==='p'){
+    const p=PROJECTS.find(x=>x.id===sel.id);
+    info.innerHTML = `<h3 style="color:${p.color}">${p.ic} ${p.name}</h3><p class="meta">${Object.keys(p.proofs).length} compétences démontrées · <a href="${p.anchor}" style="color:${p.color};text-decoration:underline">voir le projet</a></p><ul class="proofs">`+
+      Object.keys(p.proofs).map((cid,i)=>`<li style="--c:${blocColor(COMPS.find(c=>c.id===cid).b)};animation-delay:${i*80}ms"><b>${cid}</b>${p.proofs[cid]}</li>`).join('')+`</ul>`;
+  } else {
+    const c=COMPS.find(x=>x.id===sel.id), ps=compProjects(c.id);
+    info.innerHTML = `<h3 style="color:${blocColor(c.b)}">${c.id} · ${c.t}</h3><p class="meta">${ps.length?ps.length+' projet'+(ps.length>1?'s':'')+' à l\u2019appui':'Pas encore démontrée : à venir avec mes prochains projets.'}</p><ul class="proofs">`+
+      ps.map((p,i)=>`<li style="--c:${p.color};animation-delay:${i*80}ms"><b>${p.name}</b>${p.proofs[c.id]}</li>`).join('')+`</ul>`;
+  }
+}
+function select(s){ sel=s; render(); }
+
+/* autoplay + interaction */
+let idx=0, timer=null, idle=null, reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function autoStep(){ select({type:'p',id:PROJECTS[idx%PROJECTS.length].id}); idx++; }
+function startAuto(){ stopAuto(); hintTxt.textContent='Lecture automatique · passe la souris sur un projet ou une compétence pour la suivre toi-même'; autoStep(); if(!reduce) timer=setInterval(autoStep,4200); }
+function stopAuto(){ clearInterval(timer); timer=null; }
+function userSelect(s){ stopAuto(); clearTimeout(idle); hintTxt.textContent='Tu explores la carte. La lecture automatique reprend après quelques secondes.'; select(s); idle=setTimeout(startAuto,9000); }
+const isTouch = matchMedia('(hover:none)').matches;
+document.querySelectorAll('.proj').forEach(e=>{
+  e.addEventListener('mouseenter',()=>{ if(!isTouch) userSelect({type:'p',id:e.dataset.id}); });
+  e.addEventListener('click',()=>userSelect({type:'p',id:e.dataset.id}));
+});
+document.querySelectorAll('.comp').forEach(e=>{
+  e.addEventListener('mouseenter',()=>{ if(!isTouch) userSelect({type:'c',id:e.dataset.id}); });
+  e.addEventListener('click',()=>userSelect({type:'c',id:e.dataset.id}));
+});
+window.addEventListener('resize',()=>drawLinks());
+window.addEventListener('load',()=>{ drawLinks(); startAuto(); });
+setTimeout(()=>{ drawLinks(); },300);
+
+/* competence chips inside project details */
+document.querySelectorAll('.chips[data-comps]').forEach(box=>{
+  const p=PROJECTS.find(x=>x.id===box.dataset.comps);
+  Object.keys(p.proofs).forEach(cid=>{
+    const s=document.createElement('span'); s.className='chip k'; s.style.setProperty('--c',blocColor(COMPS.find(c=>c.id===cid).b));
+    s.textContent=cid+' · '+COMPS.find(c=>c.id===cid).t; s.title=p.proofs[cid];
+    s.addEventListener('click',()=>{ document.getElementById('competences').scrollIntoView({behavior:'smooth'}); setTimeout(()=>userSelect({type:'c',id:cid}),500); });
+    box.appendChild(s);
+  });
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.id==='competences') setTimeout(drawLinks,50); io.unobserve(e.target);} }),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* VerySmart : schéma animé de la maquette */
+(function(){
+  const root=document.getElementById('vsRoot'); if(!root) return;
+  const pill=(x,y,w,e,t)=>`<rect class="dev" x="${x}" y="${y}" width="${w}" height="46" rx="10"/><text class="em" x="${x+w/2}" y="${y+21}">${e}</text><text class="tx s" x="${x+w/2}" y="${y+38}">${t}</text>`;
+  const FL=[{k:'e3',cy:95,n:'Étage 3'},{k:'e2',cy:275,n:'Étage 2'},{k:'e1',cy:455,n:'Étage 1'}];
+  let h='';
+  /* liens principaux */
+  h+=`<path class="lk" data-l="wan" d="M110,67 V120"/>
+      <path class="lk" data-l="rtr" d="M110,170 V275 H255"/>
+      <path class="lk" data-l="dmz" d="M275,298 V378 H137"/>
+      <path class="lk" data-l="syr" d="M300,298 V415"/>
+      <path class="lk" data-l="e3" d="M345,262 H395 V95 H470"/>
+      <path class="lk" data-l="e2" d="M345,275 H470"/>
+      <path class="lk" data-l="e1" d="M345,288 H425 V455 H470"/>`;
+  /* WAN, routeur, switch central */
+  h+=`<g data-n="wan"><ellipse class="dev" cx="110" cy="45" rx="56" ry="22"/><text class="tx" x="110" y="49">WAN · Internet</text></g>
+      <g data-n="rtr"><rect class="dev" x="60" y="120" width="100" height="50" rx="12"/><text class="tx" x="110" y="143">Routeur</text><text class="tx s" x="110" y="158">ACL · routage</text></g>
+      <g data-n="core"><rect class="dev" x="255" y="252" width="90" height="46" rx="12"/><text class="tx" x="300" y="272">Switch central</text><text class="tx s" x="300" y="286">VLAN</text></g>`;
+  /* DMZ */
+  h+=`<g data-n="dmz"><rect class="zone dmz" x="10" y="335" width="195" height="165" rx="16"/><text class="zname" x="22" y="355">DMZ</text>
+      <path class="lk in" d="M107,391 V415 M48,415 H168 M48,415 V440 M108,415 V440 M168,415 V440"/>
+      <rect class="dev" x="77" y="365" width="60" height="26" rx="8"/><text class="tx" x="107" y="383">Switch</text>
+      ${pill(22,440,52,'🖥️','SDM1')}${pill(82,440,52,'🖥️','SDM2')}${pill(142,440,52,'💻','PC0 · PC1')}</g>`;
+  /* SYR */
+  h+=`<g data-n="syr"><rect class="zone syr" x="215" y="395" width="170" height="135" rx="16"/><text class="zname" x="227" y="413">SYR</text>
+      <path class="lk in" d="M300,441 V455 M244,455 H356 M244,455 V468 M300,455 V468 M356,455 V468"/>
+      <rect class="dev" x="270" y="415" width="60" height="26" rx="8"/><text class="tx" x="300" y="433">Switch</text>
+      ${pill(220,468,48,'🖥️','Server0')}${pill(276,468,48,'🖥️','Server1')}${pill(332,468,48,'🖥️','Server2')}</g>`;
+  /* étages */
+  FL.forEach(f=>{
+    const c=f.cy;
+    h+=`<g data-n="${f.k}"><rect class="zone fl" x="450" y="${c-70}" width="330" height="140" rx="16"/><text class="zname" x="462" y="${c-50}">${f.n}</text>
+      <path class="lk in" d="M520,${c} H532 V${c+35} H736 M580,${c+23} V${c+35} M658,${c+23} V${c+35} M736,${c+23} V${c+35}"/>
+      <rect class="dev" x="470" y="${c-15}" width="50" height="30" rx="8"/><text class="tx" x="495" y="${c+4}">Switch</text>
+      ${pill(545,c-23,70,'💻','Postes ven.')}${pill(623,c-23,70,'🖥️','Postes eng.')}${pill(701,c-23,70,'☎️','Tél. IP')}</g>`;
+  });
+  h+=`<path id="vsTmp" d="M0,0" fill="none" stroke="none"/><path id="vsTrail" class="vs-trail" d="M0,0"/>
+      <circle id="vsPkt" class="vs-pkt" r="7" cx="-20" cy="-20"/>
+      <g id="vsBadge"><circle r="11"/><text y="5">✔</text></g>`;
+  root.innerHTML=`<svg viewBox="0 0 800 545" role="img" aria-label="Schéma animé de la maquette VerySmart : WAN, routeur, switch central, trois étages, DMZ et zone serveurs SYR">${h}</svg>`;
+
+  const svg=root.querySelector('svg'), tmp=svg.querySelector('#vsTmp'), trail=svg.querySelector('#vsTrail'), pkt=svg.querySelector('#vsPkt'), badge=svg.querySelector('#vsBadge');
+  const SCN=[
+    {c:'#22c55e',tab:'Internet → DMZ',ok:true,t:'Internet → serveur de la DMZ',x:'Accès autorisé : les serveurs exposés sont joignables depuis l’extérieur, sans ouvrir l’accès aux étages.',
+     d:'M110,67 V275 H275 V378 H107 V415 H48 V440',n:['wan','rtr','core','dmz'],l:['wan','rtr','dmz'],b:[48,424]},
+    {c:'#f87171',tab:'Internet → étages ✕',ok:false,t:'Internet → réseau interne',x:'Bloqué par les ACL du routeur : le réseau des étages n’est pas accessible depuis Internet.',
+     d:'M110,67 V117',n:['wan','rtr'],l:['wan'],b:[110,95]},
+    {c:'#38bdf8',tab:'Étage 3 → serveurs SYR',ok:true,t:'Étage 3 → zone serveurs (SYR)',x:'Le trafic entre un étage et les serveurs passe par le switch central.',
+     d:'M580,118 V130 H532 V95 H470 H395 V262 H300 V415 V441 V455 H244 V468',n:['e3','core','syr'],l:['e3','syr'],b:[244,448]},
+    {c:'#a78bfa',tab:'Étage 1 → Étage 3',ok:true,t:'Étage 1 → Étage 3',x:'Deux étages communiquent entre eux en passant par le switch central.',
+     d:'M580,478 V490 H532 V455 H470 H425 V288 H330 V262 H395 V95 H470 H520 H532 V130 H580 V118',n:['e1','core','e3'],l:['e1','e3'],b:[606,134]},
+    {c:'#fbbf24',tab:'Étage 2 → Internet',ok:true,t:'Étage 2 → Internet',x:'Les postes sortent vers l’extérieur par le routeur, grâce au routage par défaut.',
+     d:'M580,298 V310 H532 V275 H255 H110 V67',n:['e2','core','rtr','wan'],l:['e2','rtr','wan'],b:[110,95]}
+  ];
+  const tabs=document.getElementById('vsTabs'), cap=document.getElementById('vsCap');
+  SCN.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='vs-tab';b.style.setProperty('--c',s.c);b.textContent=s.tab;b.addEventListener('click',()=>{locked=(locked===i)?-1:i;play(i);});tabs.appendChild(b);});
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let cur=-1, len=1, start=0, phase='run', holdEnd=0, locked=-1, raf=0, visible=false;
+  const SPEED=300;
+  function play(i){
+    cur=i; const s=SCN[i];
+    svg.style.setProperty('--sc',s.c);
+    tmp.setAttribute('d',s.d); len=tmp.getTotalLength();
+    trail.setAttribute('d',s.d); trail.style.strokeDasharray=len; trail.style.strokeDashoffset=len;
+    svg.querySelectorAll('[data-n]').forEach(g=>g.classList.toggle('hot',s.n.includes(g.dataset.n)));
+    svg.querySelectorAll('[data-l]').forEach(p=>p.classList.toggle('hot',s.l.includes(p.dataset.l)));
+    [...tabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+    cap.style.setProperty('--sc',s.c);
+    cap.innerHTML='<b>'+s.t+'</b> · '+s.x+(locked===i?' <em style="color:var(--muted)">(en boucle)</em>':'');
+    badge.classList.remove('show'); badge.setAttribute('transform','translate('+s.b[0]+','+s.b[1]+')'); badge.querySelector('text').textContent=s.ok?'✔':'✕';
+    phase='run'; start=performance.now();
+    if(reduce){ trail.style.strokeDashoffset=0; const p=tmp.getPointAtLength(len); pkt.setAttribute('cx',p.x); pkt.setAttribute('cy',p.y); badge.classList.add('show'); }
+    else if(visible && !raf) raf=requestAnimationFrame(frame);
+  }
+  function frame(now){
+    raf=0; if(!visible||reduce) return;
+    const s=SCN[cur];
+    if(phase==='run'){
+      const d=Math.min(len,(now-start)/1000*SPEED);
+      const p=tmp.getPointAtLength(d);
+      pkt.setAttribute('cx',p.x); pkt.setAttribute('cy',p.y); trail.style.strokeDashoffset=len-d;
+      if(d>=len){ phase='hold'; holdEnd=now+1900; badge.classList.add('show'); }
+    } else if(now>=holdEnd){
+      pkt.setAttribute('cx',-20); pkt.setAttribute('cy',-20);
+      play(locked>=0?locked:(cur+1)%SCN.length); return;
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(es=>{ visible=es[0].isIntersecting; if(visible && !raf && !reduce){ raf=requestAnimationFrame(frame); } }).observe(root);
+  play(0);
+})();
+
+/* contact */
+document.getElementById('copy').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  (navigator.clipboard?navigator.clipboard.writeText('malalouraoul@gmail.com'):Promise.reject()).then(()=>{b.textContent='Adresse copiée ✔';}).catch(()=>{b.textContent='malalouraoul@gmail.com';});
+  setTimeout(()=>b.textContent='Copier l\u2019adresse e-mail',2500);
+});
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('f-name').value, s=document.getElementById('f-sub').value, m=document.getElementById('f-msg').value;
+  location.href='mailto:malalouraoul@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(m+'\n\n'+n);
+});
+
+/* hero background: réseau de nœuds animé */
+(function(){
+  const cv=document.getElementById('bg'); if(!cv||reduce) return;
+  const ctx=cv.getContext('2d'); let w,h,pts=[];
+  function size(){ const r=cv.getBoundingClientRect(); const d=window.devicePixelRatio||1; w=cv.width=r.width*d; h=cv.height=r.height*d; ctx.setTransform(1,0,0,1,0,0); ctx.scale(d,d); w=r.width; h=r.height;
+    pts=Array.from({length:Math.round(w*h/16000)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})); }
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;});
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.hypot(dx,dy);
+        if(d<120){ ctx.strokeStyle=`rgba(56,189,248,${(1-d/120)*.5})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke(); }
+      }
+      ctx.fillStyle='rgba(34,197,94,.8)'; ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,2,0,7); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); frame(); window.addEventListener('resize',size);
+})();
+</script>
 </body>
 </html>
